@@ -1,0 +1,10 @@
+image: samueldebruyn/debian-git
+
+pipelines:
+  branches:
+    master:
+      - step:
+          script:
+          - apt-get update
+          - apt-get -qq install git-ftp
+          - git ftp push --user $prod_user --passwd $prod_pass $prod_ip
